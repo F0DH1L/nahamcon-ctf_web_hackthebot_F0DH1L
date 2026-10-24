@@ -1,0 +1,5 @@
+{
+  "flags": [
+    "flag{css_injection_to_csrf_for_the_win}"
+  ]
+}

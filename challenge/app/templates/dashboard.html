@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Researcher Dashboard{% endblock %}
+
+{% block content %}
+<div class="form_container">
+    <div class="flag_container">Bounty Flag: {{ flag }}</div>
+    <h3>Vulnerability Reporting</h3>
+    <form method="POST" action="/submit_report">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <textarea name="content" rows="4" placeholder="Proof of Concept details"></textarea>
+        <button type="submit">Submit Report</button>
+    </form>
+
+    <h3>Report</h3>
+    <form method="POST" action="/report">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="url" name="url" placeholder="Enter URL for report">
+        <button type="submit">Request Review</button>
+    </form>
+    {% if search %}
+    <div class="search">{{search|safe}}</div>
+    {% endif %}
+</div>
+{% endblock %}

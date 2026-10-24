@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Join HackerOne{% endblock %}
+
+{% block nav_right %}
+<a href="{{ url_for('hackerone.login') }}">Login</a>
+{% endblock %}
+
+{% block content %}
+<div class="form_container">
+    <h2>Researcher Registration</h2>
+    {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+    <form method="POST">
+        <input type="text" name="username" placeholder="Choose username" required>
+        <input type="email" name="email" placeholder="Private email" required>
+        <input type="password" name="password" placeholder="Create password" required>
+        <button type="submit">Join Platform</button>
+    </form>
+</div>
+{% endblock %}

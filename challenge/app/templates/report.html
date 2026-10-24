@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Report{% endblock %}
+
+{% block content %}
+<div class="form_container">
+    <h2>Vulnerability Report</h2>
+    {% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+    {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="url" name="url" placeholder="https://example.com/vulnerable-endpoint" required>
+        <button type="submit">Submit for Report</button>
+    </form>
+</div>
+{% endblock %}

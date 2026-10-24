@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Create New Report{% endblock %}
+
+{% block content %}
+<div class="form_container">
+    <h2>Submit Vulnerability Report</h2>
+    {% if message %}<div class="alert alert-success">{{ message|safe }}</div>{% endif %}
+    {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <textarea name="content" rows="10" placeholder="Provide detailed vulnerability report, including steps to reproduce"></textarea>
+        <button type="submit">Submit Report</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}HackerOne{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <nav class="nav_container">
+        <a href="{{ url_for('hackerone.dashboard') }}" class="h1-brand">HackerOne</a>
+        {% block nav_right %}
+        {% if session.get('user') %}
+            <div>
+                <span>@{{ session.get('user') }}</span>
+                <a href="{{ url_for('hackerone.logout') }}">Logout</a>
+            </div>
+        {% else %}
+            <a href="{{ url_for('hackerone.login') }}">Login</a>
+        {% endif %}
+        {% endblock %}
+    </nav>
+    
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

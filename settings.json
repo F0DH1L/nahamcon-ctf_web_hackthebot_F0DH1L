@@ -1,0 +1,11 @@
+{
+  "hh_username": "F0DH1L",
+  "category": "web",
+  "name": "HackTheBot",
+  "description": "We are building a new bug bounty platform. Can you leak the bot's secret token and claim the flag?",
+  "difficulty": 4,
+  "answer_type": "flags",
+  "lab": true,
+  "http": true,
+  "port": 8000
+}

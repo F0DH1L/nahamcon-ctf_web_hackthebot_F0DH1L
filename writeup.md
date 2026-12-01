@@ -1,8 +1,25 @@
-# HackTheBot - Writeup
+---
+title: "HackTheBot - Chaining Recursive CSS Injection & Client-Side CSRF"
+date: 2026-12-01
+draft: false
+tags: ["ctf", "web-security", "my_challenges"]
+---
 
-**Category:** Web  
-**Difficulty:** Hard  
-**Author:** F0DH1L  
+## Introduction
+
+I created **HackTheBot** as a Hard web challenge for NahamCon / HackingHub. The application is a vulnerability disclosure dashboard with a strict Content Security Policy (`connect-src 'none'`, `frame-src 'none'`, `font-src 'none'`) and an automated bot whose session rotates every 10 visits with a 5-second timeout.
+
+This writeup walks through the intended solution: chaining a **recursive CSS `@import` injection** to leak the bot's 24-character CSRF token in a single visit with a **client-side CSRF** via an auto-submitting `<form>` on the report page to trigger `/set_flag`.
+
+
+
+> **Want to try it yourself?**  
+> Play it on HackingHub: [app.hackinghub.io/hubs/a9093ef1-3a19-42cb-9bee-795dffe53065](https://app.hackinghub.io/hubs/a9093ef1-3a19-42cb-9bee-795dffe53065)  
+> Or run it locally: [github.com/F0DH1L/snyk_ctf_2k26_chall](https://github.com/F0DH1L/snyk_ctf_2k26_chall)
+
+![Challenge on the platform](/blog/images/snyk_ctf_secure_bank/image.png)
+
+
 
 ---
 
@@ -60,7 +77,7 @@ On the dashboard (`/dashboard`), the application accepts a `search` query parame
 {% endif %}
 ```
 
-Before rendering, user input passes through `sanitize_search()`:
+Before rendering, user input passes through `sanitize_searchember reading about this re()`:
 
 ```python
 def sanitize_search(html_content):
@@ -538,4 +555,3 @@ print("="*50)
 * **Cascading specificity matters in dynamic CSS injection:** When streaming stylesheets dynamically into Chromium, selector specificity must increase monotonically on every iteration to override earlier rules.
 * **`connect-src 'none'` does not block HTML form submissions:** While modern CSP policies prevent `fetch()` and `XMLHttpRequest`, top-level browser form navigations remain a viable CSRF vector when HTML forms can be rendered.
 * **HTTP tunnels with interstitial pages break CSS injection:** Many free tunneling tools (such as free ngrok and Pinggy) intercept browser visits with an anti-phishing HTML warning screen. Because browser CSS engines expect pure CSS from `@import`, receiving HTML causes Chromium to drop the stylesheet silently. Using Cloudflare Tunnel (`cloudflared`) or a public server ensures transparent delivery.
-* **Reverse proxy trailing slash redirection trap:** When deploying behind an SSL-terminating proxy, accessing endpoints without trailing slashes (e.g. `/report` instead of `/report/`) can trigger a 308 redirect that downgrades the scheme from `https` to `http` or drops the POST payload. Specifying the canonical endpoint avoids payload loss.

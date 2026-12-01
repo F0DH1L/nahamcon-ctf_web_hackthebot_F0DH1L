@@ -15,7 +15,7 @@ This writeup walks through the intended solution: chaining a **recursive CSS `@i
 
 > **Want to try it yourself?**  
 > Play it on HackingHub: [app.hackinghub.io/hubs/a9093ef1-3a19-42cb-9bee-795dffe53065](https://app.hackinghub.io/hubs/a9093ef1-3a19-42cb-9bee-795dffe53065)  
-> Or run it locally: [github.com/F0DH1L/snyk_ctf_2k26_chall](https://github.com/F0DH1L/snyk_ctf_2k26_chall)
+> Or run it locally: [github.com/F0DH1L/nahamcon-ctf_web_hackthebot_F0DH1L](https://github.com/F0DH1L/nahamcon-ctf_web_hackthebot_F0DH1L)
 
 ![Challenge on the platform](/blog/images/snyk_ctf_secure_bank/image.png)
 
